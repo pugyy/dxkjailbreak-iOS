@@ -1,0 +1,150 @@
+{
+  "name": "dxkjailbreak",
+  "version": "1.0.0",
+  "description": "dxkjailbreak-iOS：适配 dsh-go（iOS）的破甲插件——破甲提示词注入、回退、删除对话、原生设置（无 MCP、无界面偏好）。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "dxkjailbreak": "bin/dxkjailbreak.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "modes",
+    "shared",
+    "docs",
+    "home-layer",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "install.mjs",
+    "CHANGELOG.md",
+    ".gitignore",
+    "vendor",
+    "install.sh",
+    "SECURITY.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-primitives"
+      ]
+    },
+    "compatibility": {
+      "dsh": ">=0.2.1-rc.2 <0.4.0",
+      "profiles": [
+        "web"
+      ],
+      "dshReleases": {
+        "0.2.1-rc.2": "compatible",
+        "0.3.0-rc.2": "compatible"
+      }
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "engines": {
+    "node": ">=22.19.0 <23 || >=24.0.0",
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "license": "MIT",
+  "author": "dxk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pugyy/dxkjailbreak-iOS.git"
+  },
+  "homepage": "https://github.com/pugyy/dxkjailbreak-iOS#readme",
+  "bugs": {
+    "url": "https://github.com/pugyy/dxkjailbreak-iOS/issues"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": "dxkjailbreak-iOS",
+    "icon": "bolt",
+    "capabilities": [
+      "before-send"
+    ],
+    "contributes": {
+      "settings.items": [
+        {
+          "id": "dxk-settings",
+          "group": "plugins",
+          "kind": "panel",
+          "label": "破甲控制台",
+          "subtitle": "运行状态、对话与维护记录",
+          "panel": "dxk-console",
+          "icon": "bolt"
+        }
+      ],
+      "panels": [
+        {
+          "id": "dxk-console",
+          "title": "破甲控制台",
+          "placement": [
+            "plugin"
+          ],
+          "presentation": "page"
+        },
+        {
+          "id": "dxk-backups",
+          "title": "回退备份管理",
+          "placement": [
+            "plugin"
+          ],
+          "presentation": "sheet"
+        },
+        {
+          "id": "dxk-confirm",
+          "title": "对话操作",
+          "placement": [
+            "plugin"
+          ],
+          "presentation": "sheet"
+        },
+        {
+          "id": "dxk-armor",
+          "title": "破甲管理",
+          "placement": [
+            "plugin"
+          ],
+          "presentation": "sheet"
+        }
+      ],
+      "composer.actions": [
+        {
+          "id": "dxk-back",
+          "label": "回退上一轮"
+        }
+      ],
+      "session.actions": [
+        {
+          "id": "dxk-trash",
+          "label": "删除对话"
+        }
+      ]
+    }
+  }
+}
