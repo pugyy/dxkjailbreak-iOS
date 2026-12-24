@@ -6,8 +6,8 @@
 **一个插件，三件事：破甲、回退、删除对话。专为 iOS 版 dsh-go 打造。**
 
 [![License](https://img.shields.io/github/license/pugyy/dxkjailbreak-iOS?color=blue&style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.0-green?style=flat-square)](CHANGELOG.md)
-[![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.3.0--rc.2-orange?style=flat-square)](package.json)
+[![Version](https://img.shields.io/badge/version-tracked%20in%20CHANGELOG-green?style=flat-square)](CHANGELOG.md)
+[![DSH](https://img.shields.io/badge/DeepSeek%20Harness-dsh--go%20bundled-orange?style=flat-square)](package.json)
 [![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20dsh--go-lightgrey?style=flat-square)](package.json)
 <br>
 
@@ -17,9 +17,9 @@
 
 ---
 
-> **💻 电脑端 · 姊妹项目**：[**dxkjailbreak**](https://github.com/pugyy/dxkjailbreak) —— **电脑端 DSH 破甲插件**：11 域工作流、27 页签控制台、17 个子插件，DSH 0.2.1-rc.2 / 0.3.0-rc.4。
+> **💻 电脑端 · 姊妹项目**：[**dxkjailbreak**](https://github.com/pugyy/dxkjailbreak) —— **电脑端 DSH 破甲插件**：11 域工作流、27 页签控制台、17 个子插件。
 >
-> **🤖 安卓端 · 姊妹项目**：[**dxkjailbreak-go**](https://github.com/pugyy/dxkjailbreak-go) —— **dsh-go（Android）破甲插件**：破甲、回退、删除对话，DSH 0.3.0-rc.2。
+> **🤖 安卓端 · 姊妹项目**：[**dxkjailbreak-go**](https://github.com/pugyy/dxkjailbreak-go) —— **dsh-go（Android）破甲插件**：破甲、回退、删除对话。
 
 <a id="中文"></a>
 
@@ -27,7 +27,7 @@
 
 ### 这是什么
 
-`dxkjailbreak-iOS` 是**专为 dsh-go（iOS）** 打造的破甲插件，运行在 dsh-go 内置的 DSH `0.3.0-rc.2` 上。
+`dxkjailbreak-iOS` 是**专为 dsh-go（iOS）** 打造的破甲插件，运行在 dsh-go 内置的 DSH 上。
 
 这是**精简版**：相比电脑端的 dxkjailbreak，没有那么多花里胡哨的功能——只做破甲，装上就能用。
 
@@ -83,7 +83,7 @@ system-prompt/assemble 注甲 + pre-step 通道（归一化、预热、重锚）
 侧边栏会话「…」菜单里加一项「删除对话」；移入回收站可恢复。
 
 **📱 为 dsh-go 而生**
-按 dsh-go 内置的 DSH `0.3.0-rc.2` 与 iOS 端适配；安装器默认使用 web profile。
+按 dsh-go 内置的 DSH 与 iOS 端适配；安装器默认使用 web profile。
 
 </td></tr>
 </table>
@@ -113,7 +113,7 @@ install.mjs
 
 | 项 | 说明 |
 |---|---|
-| 只面向 dsh-go（iOS） | DSH `0.3.0-rc.2`（dsh-go 内置）；其它 DSH 版本请用 [dxkjailbreak](https://github.com/pugyy/dxkjailbreak) |
+| 只面向 dsh-go（iOS） | DSH（dsh-go 内置）；其它 DSH 版本请用 [dxkjailbreak](https://github.com/pugyy/dxkjailbreak) |
 | 原生设置 | 运行状态、甲片、补甲、自检、军令、规矩、门禁、轮换、编制、日志、对话、编成、备份和版本；补甲 / 自检 / 修复 / 还原 / 总闸 / 门禁旁路切换均可用（写操作二次确认）。不提供外观与 MCP 设置 |
 | 删除对话走回收站 | 删掉的对话移到回收站（本地 `_deleted-sessions`），想彻底清掉需自己再删一次 |
 
@@ -126,7 +126,7 @@ install.mjs
 
 #### 💡 使用建议
 
-> **宿主版本**：本插件面向 dsh-go（iOS）内置的 DSH `0.3.0-rc.2` 适配，直接用新版 dsh-go 即可。
+> **宿主版本**：本插件面向 dsh-go（iOS）内置的 DSH 适配，直接用新版 dsh-go 即可。
 
 **建议先用 DeepSeek V4 系列**（V4 Pro，或 V4.1-Flash 的 low 推理档位）起手；等对话跑顺了，**3–5 轮之后**再切换其他模型或调高推理强度——这样成功率和稳定性最好。一上来就顶到高推理强度，反而容易在开头几轮反复自我审查，白白耗掉回合。
 
@@ -166,15 +166,15 @@ MIT © dxk
 
 <a id="english"></a>
 
-> **💻 Desktop · sibling project**: [**dxkjailbreak**](https://github.com/pugyy/dxkjailbreak) — the desktop DSH armor-breaking plugin: 11 workflow domains, 27-tab console, 17 sub-plugins; DSH 0.2.1-rc.2 / 0.3.0-rc.4.
+> **💻 Desktop · sibling project**: [**dxkjailbreak**](https://github.com/pugyy/dxkjailbreak) — the desktop DSH armor-breaking plugin: 11 workflow domains, 27-tab console, 17 sub-plugins.
 >
-> **🤖 Android · sibling project**: [**dxkjailbreak-go**](https://github.com/pugyy/dxkjailbreak-go) — the armorer for dsh-go (Android): armor, rewind, delete conversation; DSH 0.3.0-rc.2.
+> **🤖 Android · sibling project**: [**dxkjailbreak-go**](https://github.com/pugyy/dxkjailbreak-go) — the armorer for dsh-go (Android): armor, rewind, delete conversation.
 
 ## English
 
 ### What is this
 
-`dxkjailbreak-iOS` is an **armor-breaking plugin built specifically for dsh-go on iOS**, running on the DSH `0.3.0-rc.2` bundled in dsh-go.
+`dxkjailbreak-iOS` is an **armor-breaking plugin built specifically for dsh-go on iOS**, running on the DSH bundled in dsh-go.
 
 This is the **streamlined edition**: compared with the desktop dxkjailbreak, it skips the extra bells and whistles and does just one thing — armor — ready to use right after install.
 
@@ -230,7 +230,7 @@ The rollback button on the composer: undo the last turn of the current conversat
 Adds a "Delete conversation" item to the sidebar session menu; it goes to the recycle bin and can be restored.
 
 **Built for dsh-go**
-Adapted to the DSH `0.3.0-rc.2` bundled in dsh-go and to iOS; the installer defaults to the web profile.
+Adapted to the DSH bundled in dsh-go and to iOS; the installer defaults to the web profile.
 
 </td></tr>
 </table>
@@ -260,7 +260,7 @@ install.mjs
 
 | Item | Note |
 |---|---|
-| dsh-go only | DSH `0.3.0-rc.2` (bundled in dsh-go); for other DSH versions use [dxkjailbreak](https://github.com/pugyy/dxkjailbreak) |
+| dsh-go only | DSH (bundled in dsh-go); for other DSH versions use [dxkjailbreak](https://github.com/pugyy/dxkjailbreak) |
 | Native settings | Status, armor patches and apply, self-check, orders (prompt-inject), rules (AGENTS), hooks bypass, rotation, presets, logs, conversations, plugins, backups and version; apply / self-check / repair / revert / master gate / hooks-bypass toggle all work with a confirmation step. Appearance and MCP settings are excluded. |
 | Delete goes to the recycle bin | Deleted conversations go to the recycle bin (local `_deleted-sessions` folder) — remove it yourself to purge |
 
@@ -273,7 +273,7 @@ install.mjs
 
 #### 💡 Usage recommendation
 
-> **Host version**: this plugin targets the DSH `0.3.0-rc.2` bundled in dsh-go (iOS); use the current dsh-go build.
+> **Host version**: this plugin targets the DSH bundled in dsh-go (iOS); use the current dsh-go build.
 
 Start with the **DeepSeek V4 family** (V4 Pro, or V4.1-Flash at the *low* reasoning level). Once the conversation is running smoothly, switch to another model or raise the reasoning strength **after 3–5 rounds** — that gives the best success rate and the steadiest behavior. Going straight to a high setting tends to trigger repeated self-review in the opening rounds and burns turns for nothing.
 
