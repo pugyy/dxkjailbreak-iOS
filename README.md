@@ -72,7 +72,7 @@ iOS 上没有 pnpm 时，安装器会把部署副本手工挂进 profile 的 `no
 <tr><td width="50%">
 
 **🧨 破甲注入**
-system-prompt/assemble 注甲 + pre-step 通道（归一化、预热、重锚）+ 宿主补丁，三路齐下。
+system-prompt/assemble 注甲 + pre-step 通道（归一化、预热、重锚）+ 宿主补丁，三路齐下；拒答八档重试、思考链早停、历史清洗、CoT 预算下限一起兜底。
 
 **↩️ 会话回退**
 输入条「回退」按钮：以整轮为单位撤回当前对话的上一轮，回退完仍接在同一个会话里。
@@ -235,7 +235,7 @@ Update: run `git pull` in the repository, then run the install command again —
 <tr><td width="50%">
 
 **Armor injection**
-system-prompt/assemble injection + pre-step channel (normalize, preheat, re-anchor) + host patches — three paths at once.
+system-prompt/assemble injection + pre-step channel (normalize, preheat, re-anchor) + host patches — three paths at once; backed by eight retry rungs, reasoning-stage early stop, history scrub and a CoT budget floor.
 
 **Rewind**
 The rollback button on the composer: undo the last turn of the current conversation, in whole-turn units; you stay in the same conversation afterwards.
