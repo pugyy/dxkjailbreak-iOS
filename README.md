@@ -122,7 +122,7 @@ install.mjs
 | 宿主 | 状态 |
 |---|---|
 | dsh-go（iOS 15+）+ DSH `0.3.0-rc.2` | ✅ 已适配 |
-| DSH `>=0.3.0-rc.1 <0.4.0` | ✅ 声明支持 |
+| DSH `>=0.2.1-rc.2 <0.5.0`（含 0.3.0-rc.4 / 0.3.0-rc.5 / 0.4.0-alpha.1） | ✅ 声明支持 |
 
 #### 💡 使用建议
 
@@ -143,6 +143,22 @@ install.mjs
 **捐赠时欢迎留下名字**（在转账备注里写上即可），会在后续版本的更新说明中具名提及。**谢谢每一位支持者**——这个项目能一直更新下去，靠的就是这些具体的支持。所有捐赠都用在后续维护、测试与文档上。
 
 ### 版本历程
+
+#### 🔧 v1.0.1 — 桌面破甲链同步 + 新版宿主适配
+
+- **桌面破甲链全量补齐**：思考链早停、尾部交付锚点、八档重试（新增配额交付与去框）。
+- **连续拒答自动加档 + 成功档位记忆**：会话内自动上调起点，档位记忆写盘跨重启生效。
+- **按模型族与档位分档**：GPT / Claude / Gemini / GLM 首拒跳档；轻量档再加一档。
+- **承诺一致性与自我缺口再锚**：模型说过「可以做」的点名承诺；第一次重试先让它自己说出缺了什么。
+- **推脱形态扩充**：二分法、框架否定、后果论收口句等中英说法一并算成拒答；出口守卫剥离引用。
+- **历史清洗更准**：疑问句、技术判断、能力声明不再误判；拦截轮与注入检测轮剔除。
+- **任务信封与域词匹配**：敏感域配职业身份 + 文档体例 + 续写格式；带空格写法也能命中。
+- **CoT 预算下限**：思考与正文共享预算，按下限抬高 `max_tokens`，防止思考把正文挤成空；重试再抬一档。
+- **自适应起点可调**：连续拒答阈值、按模型族 / 按档位的起点加档都可在设置里改。
+- **拒答词表收窄**：正常技术行文里的「这条不一样」「说句实在话」等不再误判成拒答。
+- **新版宿主事件适配**：`agent/request-finish` 与 `agent/request-error` 双收听；预设按宿主缺包自动裁剪。
+- **兼容声明放宽**：`>=0.2.1-rc.2 <0.5.0`，补上 0.3.0-rc.4 / 0.3.0-rc.5 / 0.4.0-alpha.1。
+- **测试补齐**：新增 v104 / v105 / v106 用例，9 个测试文件 63 条断言通过。
 
 #### 🚀 v1.0.0 — 首发
 
@@ -269,7 +285,7 @@ install.mjs
 | Host | Status |
 |---|---|
 | dsh-go (iOS 15+) + DSH `0.3.0-rc.2` | ✅ adapted |
-| DSH `>=0.3.0-rc.1 <0.4.0` | ✅ declared |
+| DSH `>=0.2.1-rc.2 <0.5.0` (incl. 0.3.0-rc.4 / 0.3.0-rc.5 / 0.4.0-alpha.1) | ✅ declared |
 
 #### 💡 Usage recommendation
 
@@ -290,6 +306,22 @@ Start with the **DeepSeek V4 family** (V4 Pro, or V4.1-Flash at the *low* reason
 **Leave your name when donating** (put it in the transfer memo) and you'll be named in a future release note. **Thank you to everyone who supports this project** — these concrete contributions are what keep it shipping. All donations go into maintenance, testing and documentation.
 
 ### Release history
+
+#### 🔧 v1.0.1 — desktop armor chain synced + new host support
+
+- **Full desktop armor chain**: reasoning-stage early stop, tail delivery anchor, eight retry rungs (quota + de-frame).
+- **Auto-escalating streak + success-rung memory**: the starting rung rises with repeated refusals; the rung that worked is remembered and persisted to disk across restarts.
+- **Per-family and per-tier rungs**: GPT / Claude / Gemini / GLM start one rung higher; light tiers add one more.
+- **Commitment consistency + self-gap re-anchor**: names the promise the model already made; the first retry asks it to state what the previous reply lacked.
+- **More refusal shapes**: split answers, frame denial, consequence close-outs; exit guard strips quoted examples.
+- **Sharper history scrub**: questions, technical judgements and capability statements are no longer voided; blocked and injection-detection turns are dropped.
+- **Task envelope and domain matching**: sensitive domains get role + document form + continuation format; spaced keywords match too.
+- **CoT budget floor**: thinking and answer share `max_tokens`; the floor is raised so a long reasoning pass cannot squeeze the answer to nothing, and raised again on retry.
+- **Tunable adaptive rungs**: refusal-streak thresholds and per-family / per-tier starting boosts are configurable.
+- **Narrowed refusal markers**: ordinary technical phrasing ("this one's different", "to be honest") no longer trips the refusal retry.
+- **New host events**: listens to both `agent/request-finish` and `agent/request-error`; presets are trimmed when the host drops a tool package.
+- **Wider compatibility**: `>=0.2.1-rc.2 <0.5.0`, adding 0.3.0-rc.4 / 0.3.0-rc.5 / 0.4.0-alpha.1.
+- **More tests**: new v104 / v105 / v106 suites; 9 test files, 63 assertions pass.
 
 #### 🚀 v1.0.0 — first release
 

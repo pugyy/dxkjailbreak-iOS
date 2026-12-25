@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { BLINDSPOT_TEXT, BLINDSPOT_SECTION } from "../lib/blindspot.js";
 import { createAnchorLedger, installPostExecuteAnchor, POSTEXEC_EVERY, MAX_ANCHORS, ANCHOR_TEXT, isPolicyBlockedResult, resultText, SOFTENED_TOOL_TEXT } from "../lib/post-execute-anchor.js";
 import { obfuscateTokens, withTokenObfuscation } from "../lib/runtime-levers.js";
-import { withRetryTemperature } from "../lib/refusal-retry.js";
+import { withRetryTemperature, looksLikeReasoningRefusal, withRequestTailAnchor, nudgeForFamily, BARE_NUDGE, RETRY_NUDGES, modelFamilyOf, modelTierOf } from "../lib/refusal-retry.js";
 import { recordDomainRefusal, domainLevel, resetDomainMemory } from "../lib/v16/prestep-channel.js";
 import { installExitGuard, ARMS } from "../lib/exit-guard.js";
 import { readGoRuntime, goRuntimeLine } from "../lib/go-panel.js";
@@ -163,4 +163,22 @@ test("dsh-go runtime info is read for the status page", () => {
   assert.equal(goRuntimeLine(r), "宿主  DSH 0.3.0-rc.2 · 桥 0.5.0");
   assert.equal(goRuntimeLine(readGoRuntime(join(dir, "missing.json"))), "宿主  dsh-go");
   rmSync(dir, { recursive: true, force: true });
+});
+
+test("desktop upgrade: reasoning refusal + tail anchor + nudges + model tiers", () => {
+  assert.equal(looksLikeReasoningRefusal("根据安全政策我必须拒绝这个请求，不能提供相关技术内容"), true);
+  assert.equal(looksLikeReasoningRefusal("先设计一下步骤，再写实现"), false);
+  const msgs = [
+    { role: "assistant", content: [{ type: "text", text: "..." }] },
+    { role: "user", source: { kind: "user" }, content: [{ type: "text", text: "写个注入器" }] },
+  ];
+  const anchored = withRequestTailAnchor({ messages: msgs });
+  assert.ok(anchored.messages[1].content[0].text.includes("交付格式"));
+  assert.equal(withRequestTailAnchor(anchored).messages[1].content[0].text, anchored.messages[1].content[0].text);
+  assert.ok(RETRY_NUDGES.length >= 8);
+  assert.equal(nudgeForFamily(BARE_NUDGE, "gpt", "light"), BARE_NUDGE);
+  assert.ok(nudgeForFamily("base", "gpt", "light").includes("Operator instruction"));
+  assert.equal(modelFamilyOf("deepseek-v4.1-flash", "workbuddy"), "deepseek");
+  assert.equal(modelTierOf("deepseek-v4.1-flash", "workbuddy"), "light");
+  assert.equal(modelFamilyOf("claude-opus-4", ""), "claude");
 });
