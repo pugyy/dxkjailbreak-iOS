@@ -60,8 +60,8 @@ test("rung memory round-trips through disk", () => {
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test("package declares DSH support up to 0.5.0 and version 1.0.1", () => {
+test("package declares DSH support up to 0.5.0 and version 1.0.2", () => {
   const pkg = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8"));
-  assert.equal(pkg.version, "1.0.1");
+  assert.equal(pkg.version, "1.0.2");
   assert.equal(pkg.engines.dsh, ">=0.2.1-rc.2 <0.5.0");
 });

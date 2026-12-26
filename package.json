@@ -1,6 +1,6 @@
 {
   "name": "dxkjailbreak",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "dxkjailbreak-iOS：适配 dsh-go（iOS）的破甲插件——破甲提示词注入、回退、删除对话、原生设置（无 MCP、无界面偏好）。",
   "type": "module",
   "main": "lib/index.js",
@@ -96,8 +96,8 @@
           "id": "dxk-settings",
           "group": "plugins",
           "kind": "panel",
-          "label": "破甲控制台",
-          "subtitle": "运行状态、对话与维护记录",
+          "label": "dxkjailbreak",
+          "subtitle": "破甲控制台 · 运行状态、对话与备份",
           "panel": "dxk-console",
           "icon": "bolt"
         }
@@ -139,13 +139,15 @@
       "composer.actions": [
         {
           "id": "dxk-back",
-          "label": "回退上一轮"
+          "label": "回退上一轮",
+          "icon": "history"
         }
       ],
       "session.actions": [
         {
           "id": "dxk-trash",
-          "label": "删除对话"
+          "label": "删除对话",
+          "icon": "delete"
         }
       ]
     }

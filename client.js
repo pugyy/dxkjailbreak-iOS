@@ -5,8 +5,14 @@ var React = require("react");
 
 // Only local controls; never install document-wide styles or replace the host composer.
 const T = text => text;
-// The App can still open existing settings.section / conversation.view links
-// in a session-scoped WebView. Mount the section immediately, even offline.
+// Keep the legacy Web UI available without loading it every time General opens.
+function WebSettingsItem() {
+  const [open, setOpen] = React.useState(false);
+  return React.createElement("details", {onToggle:e=>setOpen(e.currentTarget.open)},
+    React.createElement("summary", {style:{cursor:"pointer",padding:"12px 0"}}, "破甲控制台"),
+    open ? React.createElement(GoConsole) : null);
+}
+
 function GoConsole() {
   const entries = {status:"状态",patches:"甲片",presets:"编制",audit:"日志",
     sessions:"对话",plugins:"编成",backups:"备份",history:"版本"};
@@ -33,7 +39,7 @@ function GoConsole() {
     padding:"6px 10px",minHeight:44,cursor:"pointer"};
   return h("section",{style:{boxSizing:"border-box",font:"14px/1.6 system-ui",color:"inherit",width:"100%",
     maxWidth:720,margin:"0 auto",overflowWrap:"anywhere",padding:12}},
-    h("h2",{style:{fontSize:18,margin:"0 0 12px"}},"dxkjailbreak-iOS · v1.0.1"),
+    h("h2",{style:{fontSize:18,margin:"0 0 12px"}},"dxkjailbreak-iOS · v1.0.2"),
     h("div",{role:"group","aria-label":"控制台栏目",style:{display:"grid",gap:6,
       gridTemplateColumns:"repeat(auto-fit,minmax(min(66px,100%),1fr))"}},
       ...Object.entries(entries).map(([id,title])=>h("button",{key:id,type:"button",
@@ -752,12 +758,13 @@ function apply(ctx) {
   } catch (e4) { /* 异步注入失败不影响其它 */ }
   var slots = ctx && ctx.slots;
   if (!slots) return;
-  // Older Go versions remember the slot ids when reopening native settings.
-  for (const [name,id,label,order] of [
-    ["settings.section","dxkjailbreak","dxkjailbreak",118],
-    ["conversation.view","duk-li-tuan-hq","破甲控制台",54],
+  // dsh-Go deduplicates general items against the same package's native
+  // settings.items. A top-level Web section would create a second, Web-only row.
+  for (const [name,id,label,order,component] of [
+    ["settings.general.item","dxkjailbreak","破甲控制台",118,WebSettingsItem],
+    ["conversation.view","duk-li-tuan-hq","破甲控制台",54,GoConsole],
   ]) {
-    try { slots.inject(name,()=>slots.register({name,id,label:()=>label,order},GoConsole)); }
+    try { slots.inject(name,()=>slots.register({name,id,label:()=>label,order},component)); }
     catch { /* Older WebViews expose only a subset of these slots. */ }
   }
   // 会话工具栏

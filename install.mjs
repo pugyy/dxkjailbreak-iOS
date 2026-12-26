@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { baselineBelongsToProfile, beginHomeInstall, recordHomeWrites, restoreOwnedHome } from "./lib/home-restore.js";
 import { atomicFiles } from "./lib/atomic-files.js";
+import { assertNoLinkedDescendants } from "./lib/path-boundary.js";
 import { isManagedProfileSpec, restoreProfileRegistration } from "./lib/profile-registration-rollback.js";
 import { removeTreeNoFollowSync } from "./lib/remove-tree.js";
 
@@ -976,6 +977,31 @@ function migrateLegacyConfig() {
   return moved;
 }
 
+// The bridge restores its last Web slots before the next WebView reports.
+// Retire only our old settings row on upgrade, including same-version installs.
+function retireWebSettingsRow() {
+  const file = path.join(DSH_HOME, "cache", "dsh-go-bridge", "occupancy.json");
+  try {
+    assertNoLinkedDescendants(DSH_HOME, file);
+    const stat = fs.lstatSync(file);
+    if (!stat.isFile() || stat.size > 1024 * 1024) return;
+    const before = fs.readFileSync(file, "utf8");
+    const report = JSON.parse(before);
+    const rows = report?.slots?.["settings.section"];
+    if (typeof report?.bootRev !== "string" || !Array.isArray(rows)) return;
+    const keep = rows.filter(row => row?.package !== "dxkjailbreak" || row.cell !== "dxkjailbreak");
+    if (keep.length === rows.length) return;
+    if (keep.length) report.slots["settings.section"] = keep;
+    else delete report.slots["settings.section"];
+    // Leave a newer report alone if the running app refreshed it meanwhile.
+    if (fs.readFileSync(file, "utf8") !== before) return;
+    atomicWriteSync(file, JSON.stringify(report));
+    log("已移除 dxkjailbreak 旧版网页设置入口。");
+  } catch (error) {
+    if (error.code !== "ENOENT") log("已保留原设置缓存，等待 App 刷新。");
+  }
+}
+
 async function main() {
   log("source root: " + SOURCE_ROOT);
   log("dsh home   : " + DSH_HOME);
@@ -1158,7 +1184,8 @@ async function main() {
     console.error("[dxkjailbreak] 修复后请重跑安装；如需回到安装前状态，执行 node install.mjs --uninstall");
     process.exit(3);
   }
-  log("安装完成。请重启 dsh 使新插件生效。");
+  if (PROFILE === "web") retireWebSettingsRow();
+  log("安装完成。请重启 dsh-go 本机引擎，在设置中点按「dxkjailbreak」。");
 }
 
 main().catch((e) => {

@@ -58,7 +58,7 @@ dsh plugin --profile web add <插件目录>
 
 iOS 上没有 pnpm 时，安装器会把部署副本手工挂进 profile 的 `node_modules`，不必自己补依赖。
 
-更新本地插件后，重启 dsh-go 的本机引擎，然后打开「设置 → 插件 → 破甲控制台」。首屏显示版本和服务连接状态，未打开对话时也能查看。点按栏目重新读取该页。「补甲」页与「破甲管理」提供 补甲（应用宿主补丁）、自检、修复（重锚）、还原宿主补丁、总闸（启用 / 停用）与 门禁旁路切换——写操作都要二次确认，完成后重启 DSH 生效。军令（提示词概况）、规矩（AGENTS.md / AGENTS.security.md）、门禁（hooks 旁路状态）、轮换（破甲轮换清单）为只读页。复制诊断摘要只包含版本和接口状态，不包含对话正文。
+更新本地插件后，重启 dsh-go 的本机引擎。在 App「设置」中点按「dxkjailbreak」即可打开原生「破甲控制台」。如果入口被折叠，可在「更多插件设置」中找到它。首屏显示版本和服务连接状态，未打开对话时也能查看。点按栏目重新读取该页。「补甲」页与「破甲管理」提供 补甲（应用宿主补丁）、自检、修复（重锚）、还原宿主补丁、总闸（启用 / 停用）与 门禁旁路切换——写操作都要二次确认，完成后重启 DSH 生效。军令（提示词概况）、规矩（AGENTS.md / AGENTS.security.md）、门禁（hooks 旁路状态）、轮换（破甲轮换清单）为只读页。复制诊断摘要只包含版本和接口状态，不包含对话正文。
 
 「管理回退备份」先显示清理预览。确认后，每份日志保留最近 3 份回退备份。清理不涉及回收站。
 
@@ -121,7 +121,7 @@ install.mjs
 
 | 宿主 | 状态 |
 |---|---|
-| dsh-go（iOS 15+）+ DSH `0.3.0-rc.2` | ✅ 已适配 |
+| dsh-go 2.3.3（iOS 15+）+ DSH `0.3.0-rc.2` | ✅ 已适配 |
 | DSH `>=0.2.1-rc.2 <0.5.0`（含 0.3.0-rc.4 / 0.3.0-rc.5 / 0.4.0-alpha.1） | ✅ 声明支持 |
 
 #### 💡 使用建议
@@ -143,6 +143,12 @@ install.mjs
 **捐赠时欢迎留下名字**（在转账备注里写上即可），会在后续版本的更新说明中具名提及。**谢谢每一位支持者**——这个项目能一直更新下去，靠的就是这些具体的支持。所有捐赠都用在后续维护、测试与文档上。
 
 ### 版本历程
+
+#### 🔧 v1.0.2 — 原生控制台入口 + 会话管理
+
+- **原生控制台直达**：修复设置中 dxkjailbreak 跳转网页版的问题，默认直接打开原生控制台。
+- **按钮与维护**：完善按钮显示、旧入口缓存、会话管理和备份清理。
+- **适配 dsh-go 2.3.3**。
 
 #### 🔧 v1.0.1 — 桌面破甲链同步 + 新版宿主适配
 
@@ -221,7 +227,7 @@ dsh plugin --profile web add <plugin directory>
 
 When pnpm is absent on iOS, the installer links the deployment copy into the profile's `node_modules` by itself.
 
-After updating the local plugin, restart the dsh-go local engine, then open **Settings → Plugins → Armor Console**. The first screen shows the version and service connection status, and it works even without an open conversation. Tap a section to reload that page. The Armor repair page and the Armor management panel provide: apply host patches, self-check, repair (re-anchor), restore host patches, master gate (enable / disable) and the hooks bypass toggle — every write asks for a confirmation and takes effect after restarting DSH. The Prompt (prompt-inject), Rules (AGENTS.md / AGENTS.security.md), Hooks (bypass state) and Rotation (armor rotation list) pages are read-only. Copy diagnostic summary contains only version and interface status — never conversation content.
+After updating the local plugin, restart the dsh-go local engine. In **Settings**, tap **dxkjailbreak** to open the native console. If the entry is folded, look under **More plugin settings**. The first screen shows the version and service connection status, and it works even without an open conversation. Tap a section to reload that page. The Armor repair page and the Armor management panel provide: apply host patches, self-check, repair (re-anchor), restore host patches, master gate (enable / disable) and the hooks bypass toggle — every write asks for a confirmation and takes effect after restarting DSH. The Prompt (prompt-inject), Rules (AGENTS.md / AGENTS.security.md), Hooks (bypass state) and Rotation (armor rotation list) pages are read-only. Copy diagnostic summary contains only version and interface status — never conversation content.
 
 Backup management first shows a cleanup preview. After confirming, each session log keeps the newest 3 rewind backups. Cleanup does not touch the recycle bin.
 
@@ -284,7 +290,7 @@ install.mjs
 
 | Host | Status |
 |---|---|
-| dsh-go (iOS 15+) + DSH `0.3.0-rc.2` | ✅ adapted |
+| dsh-go 2.3.3 (iOS 15+) + DSH `0.3.0-rc.2` | ✅ adapted |
 | DSH `>=0.2.1-rc.2 <0.5.0` (incl. 0.3.0-rc.4 / 0.3.0-rc.5 / 0.4.0-alpha.1) | ✅ declared |
 
 #### 💡 Usage recommendation
@@ -306,6 +312,12 @@ Start with the **DeepSeek V4 family** (V4 Pro, or V4.1-Flash at the *low* reason
 **Leave your name when donating** (put it in the transfer memo) and you'll be named in a future release note. **Thank you to everyone who supports this project** — these concrete contributions are what keep it shipping. All donations go into maintenance, testing and documentation.
 
 ### Release history
+
+#### 🔧 v1.0.2 — native console entry + session management
+
+- **Native console direct**: the dxkjailbreak settings entry no longer opens the Web version; it opens the native console by default.
+- **Buttons and maintenance**: improved button display, stale entry cache, session management and backup cleanup.
+- **Adapted to dsh-go 2.3.3**.
 
 #### 🔧 v1.0.1 — desktop armor chain synced + new host support
 
